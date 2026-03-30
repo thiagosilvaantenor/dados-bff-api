@@ -52,8 +52,8 @@ Este repositório contém a camada **BFF (Backend for Frontend)**. Ele é respon
 # Status do projeto
 🚧 Em andamento 🚧
 
-- [✅] Configuração do ambiente e TDD.
-- [✅] Lambda de geração de Presigned URL (S3) com testes de CORS e validação 400.
+- [x] Configuração do ambiente e TDD.
+- [x] Lambda de geração de Presigned URL (S3) com testes de CORS e validação 400.
 - [ ] Lambda de processamento de arquivos (S3 Trigger).
 - [ ] Integração com DynamoDB.
 
