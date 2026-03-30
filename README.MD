@@ -58,7 +58,7 @@ Este repositório contém a camada **BFF (Backend for Frontend)**. Ele é respon
 - [ ] Integração com DynamoDB.
 
 ## Agradecimentos
-Agradeço a todos os professores da FATEC Zona Leste por toda a base fundamental de desenvolvimento de sistemas, que me permite hoje explorar arquiteturas em nuvem e padrões avançados de engenharia de software de forma autônoma.
+Agradeço a todos os professores da FATEC Zona Leste por toda a base fundamental de desenvolvimento de sistemas, além de todo o meu squad que me guiam nessa jornada de aprendizado.
 
 ## Autor
 
