@@ -52,13 +52,13 @@ Este repositório contém a camada **BFF (Backend for Frontend)**. Ele é respon
 # Status do projeto
 🚧 Em andamento 🚧
 
-- [✅] Configuração do ambiente e TDD.
-- [✅] Lambda de geração de Presigned URL (S3) com testes de CORS e validação 400.
+- [x] Configuração do ambiente e TDD.
+- [x] Lambda de geração de Presigned URL (S3) com testes de CORS e validação 400.
 - [ ] Lambda de processamento de arquivos (S3 Trigger).
 - [ ] Integração com DynamoDB.
 
 ## Agradecimentos
-Agradeço a todos os professores da FATEC Zona Leste por toda a base fundamental de desenvolvimento de sistemas, que me permite hoje explorar arquiteturas em nuvem e padrões avançados de engenharia de software de forma autônoma.
+Agradeço a todos os professores da FATEC Zona Leste por toda a base fundamental de desenvolvimento de sistemas, além de todo o meu squad que me guiam nessa jornada de aprendizado.
 
 ## Autor
 
