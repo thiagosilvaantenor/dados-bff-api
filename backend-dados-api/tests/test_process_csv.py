@@ -7,15 +7,15 @@ from src.process_csv import lambda_handler
 
 
 @pytest.fixture
-def mock_aws_env():
+def mock_aws_env(monkeypatch):
     """Cria um s3 falso e a tabela falsa do DynamoDB"""
 
     # ---- MOCK VAR ENV ----
-    os.environ["AWS_ACCESS_KEY_ID"] = "testing"
-    os.environ["AWS_SECRET_ACCESS_KEY"] = "testing"
-    os.environ["AWS_SECURITY_TOKEN"] = "testing"
-    os.environ["AWS_SESSION_TOKEN"] = "testing"
-    os.environ["AWS_DEFAULT_REGION"] = "us-east-1"
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "testing")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "testing")
+    monkeypatch.setenv("AWS_SECURITY_TOKEN", "testing")
+    monkeypatch.setenv("AWS_SESSION_TOKEN", "testing")
+    monkeypatch.setenv("AWS_DEFAULT_REGION", "us-east-1")
 
     with mock_aws():
         # Configurando o S3
@@ -45,7 +45,7 @@ def mock_aws_env():
         )
 
         # Avisa a lambda o nome da tabela via variavel de ambiente
-        os.environ["DYNAMODB_TABLE"] = table_name
+        monkeypatch.setenv("DYNAMODB_TABLE", table_name)
 
         yield
 
