@@ -1,6 +1,5 @@
 import pytest
 import boto3
-import os
 import json
 from moto import mock_aws
 
@@ -8,11 +7,12 @@ from src.generate_upload_url import lambda_handler
 
 
 @pytest.fixture
-def mock_s3():
+def mock_s3(monkeypatch):
     """Fixture do pytest: Prepara o terreno antes do teste rodar"""
     with mock_aws():
+        bucket_name = "meu-bucket-local"
         # variavel de ambiente que a lambda vai ler
-        bucket_name = os.environ["BUCKET_NAME"] = "meu-bucket-local"
+        monkeypatch.setenv("BUCKET_NAME", bucket_name)
         # Cria bucket no s3 mockado
         s3_client = boto3.client("s3", region_name="us-east-1")
         s3_client.create_bucket(Bucket=bucket_name)
