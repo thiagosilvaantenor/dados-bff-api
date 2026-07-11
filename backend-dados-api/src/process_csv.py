@@ -1,5 +1,9 @@
 import boto3
-import os
+from src.config import settings
+
+from src.utils.logger import Logger
+
+logger = Logger().get_logger()
 
 
 def lambda_handler(event, context):
@@ -18,6 +22,8 @@ def lambda_handler(event, context):
     response = s3_client.get_object(Bucket=bucket, Key=file_name)
     csv_file = response["Body"] or {}
 
+    logger.info(f"Objeto= {file_name} encontrado no bucket={bucket}")
+
     # Ler e decodificar o arquivo
     text_csv = csv_file.read().decode("utf-8")
 
@@ -28,13 +34,17 @@ def lambda_handler(event, context):
 
     processed_lines = len(clean_lines) - 1
 
+    logger.info(f"Arquivo contem {processed_lines} linhas")
+
+    logger.info(f"A iniciar processamento no ambiente: {settings.current_env}")
     # Salva resultado no dynamodb
-    table_name = os.environ.get("DYNAMODB_TABLE")
+    table_name = settings.DYNAMODB_TABLE
+    logger.info(f"Tabela alvo: {table_name}")
     dynamodb = boto3.resource("dynamodb")
     table = dynamodb.Table(table_name)
 
     table.put_item(
         Item={"filename": file_name, "linhas": processed_lines, "status": "PROCESSADO"}
     )
-
+    logger.info("Processameto finalizado com sucesso")
     return {"statusCode": 200, "linhas_processadas": processed_lines}

@@ -1,0 +1,4 @@
+# Dynaconf > 3 nao usa envs, portanto retirado os '[nome-ambiente]'
+DYNAMODB_TABLE = "data-project-table-results"
+S3_BUCKET = "data-project-upload-thiago-2026"
+LOG_LEVEL = "INFO"
